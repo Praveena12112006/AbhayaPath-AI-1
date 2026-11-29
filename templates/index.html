@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101C2C">
+    <meta name="description" content="AbhayaPath AI - Smart Women Safety Companion">
+
+    <title>AbhayaPath AI | Women Safety</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">🛡️ AbhayaPath AI</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#safety-tips">Safety Tips</a>
+        <a href="#safety">Safety Score</a>
+        <a href="#map-section">Live Map</a>
+        <a href="#nearby-section">Emergency Services</a>
+        <a href="#contacts-section">My Contacts</a>
+        <a href="#helpline-section">Helplines</a>
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <p class="tagline">SMART WOMEN SAFETY COMPANION</p>
+
+        <h1>Your Safety.<br>Our Priority.</h1>
+
+        <p>
+            Navigate safer routes, identify potentially unsafe
+            locations and stay connected with your emergency contacts.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#safety" class="primary-btn">
+                Check Safety Score
+            </a>
+
+            <button type="button" class="sos-btn" onclick="activateSOS()">
+                🚨 SOS DEMO
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+<section class="features" id="features">
+
+    <h2>Our Safety Features</h2>
+
+    <p>Explore the tools and resources available in AbhayaPath AI.</p>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <h3>📍 Safe Route Finder</h3>
+            <p>Explore routes using available map information.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🚨 Emergency SOS</h3>
+            <p>Access the emergency demonstration feature.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🗺️ Live Map</h3>
+            <p>Explore your current location on an interactive map.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🤖 Safety Score</h3>
+            <p>View a score based on selected safety factors.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📞 Emergency Contacts</h3>
+            <p>Save and manage trusted emergency contacts.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🇮🇳 Government Helplines</h3>
+            <p>Quick access to important Indian helpline information.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SAFETY TIPS SECTION -->
+<section class="features" id="safety-tips">
+
+    <h2>🛡️ Personal Safety Tips</h2>
+
+    <p>Simple awareness tips to help you make informed safety decisions.</p>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <h3>🚶 Travel Safety</h3>
+            <ul>
+                <li>Plan your journey and check the route in advance.</li>
+                <li>Prefer well-lit and commonly used routes.</li>
+                <li>Keep your phone charged when travelling.</li>
+                <li>Share your travel plan with someone you trust.</li>
+                <li>Use trusted transport services whenever possible.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3>🏙️ Public Place Safety</h3>
+            <ul>
+                <li>Stay aware of your surroundings.</li>
+                <li>Identify nearby help points when possible.</li>
+                <li>Keep your personal belongings secure.</li>
+                <li>Stay connected with trusted people.</li>
+                <li>Ask authorised staff for assistance when needed.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3>🚨 Emergency Awareness</h3>
+            <ul>
+                <li>Remember India's emergency number: 112.</li>
+                <li>Keep important emergency contacts accessible.</li>
+                <li>Move towards a staffed or populated place if you feel unsafe.</li>
+                <li>Clearly communicate your location when seeking help.</li>
+                <li>Follow instructions from emergency responders.</li>
+            </ul>
+        </div>
+
+        <div class="feature-card">
+            <h3>🔐 Digital Safety</h3>
+            <ul>
+                <li>Do not share passwords or OTPs with anyone.</li>
+                <li>Use strong and unique passwords.</li>
+                <li>Review app location and privacy permissions.</li>
+                <li>Avoid sharing live location publicly.</li>
+                <li>Be careful when opening unknown links or attachments.</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <p class="map-note">
+        These tips are general awareness information.
+        Choose actions based on your situation and seek trusted help when needed.
+    </p>
+
+</section>
+
+
+<!-- SAFETY SCORE -->
+<section class="safety-section" id="safety">
+
+    <h2>Check Your Safety Score</h2>
+
+    <p>Select the available conditions to calculate an indicative score.</p>
+
+    <div class="score-form">
+
+        <label for="lighting">Street Lighting</label>
+
+        <select id="lighting">
+            <option value="5">Well Lit</option>
+            <option value="3">Moderately Lit</option>
+            <option value="1">Poorly Lit</option>
+        </select>
+
+        <label for="crowd">Public Activity</label>
+
+        <select id="crowd">
+            <option value="5">High</option>
+            <option value="3">Moderate</option>
+            <option value="1">Low</option>
+        </select>
+
+        <label for="police">Nearby Police Availability</label>
+
+        <select id="police">
+            <option value="5">Nearby</option>
+            <option value="3">Somewhat Nearby</option>
+            <option value="1">Far Away</option>
+        </select>
+
+        <button type="button" onclick="calculateScore()">
+            Calculate Safety Score
+        </button>
+
+        <h3 id="result">Your Score: --</h3>
+
+    </div>
+
+    <p class="map-note">
+        This score is indicative only and does not guarantee personal safety.
+    </p>
+
+</section>
+
+
+<!-- LIVE MAP -->
+<section class="map-section" id="map-section">
+
+    <h2>Explore Your Location</h2>
+
+    <p>View your current location using the interactive map.</p>
+
+    <div id="map"></div>
+
+    <button type="button" class="map-btn" onclick="showMyLocation()">
+        📍 Show My Location
+    </button>
+
+    <p id="location-status" aria-live="polite">
+        Click the button to request your location.
+    </p>
+
+    <p class="map-note">
+        Location access requires your permission.
+        Map information does not guarantee route safety.
+    </p>
+
+</section>
+
+
+<!-- NEARBY EMERGENCY SERVICES -->
+<section class="safety-section" id="nearby-section">
+
+    <h2>🚨 Nearby Emergency Services</h2>
+
+    <p>Find nearby police stations and hospitals based on your current location.</p>
+
+    <div class="score-form">
+
+        <button type="button" onclick="findNearbyPlaces('police')">
+            🚔 Find Nearby Police Stations
+        </button>
+
+        <button type="button" onclick="findNearbyPlaces('hospital')">
+            🏥 Find Nearby Hospitals
+        </button>
+
+        <p id="nearby-status" aria-live="polite">
+            First detect your current location using Show My Location.
+        </p>
+
+        <div id="nearby-results"></div>
+
+    </div>
+
+    <p class="map-note">
+        Contact numbers are displayed only when available in OpenStreetMap data.
+        Verify details before relying on them.
+    </p>
+
+</section>
+
+
+<!-- EMERGENCY CONTACTS -->
+<section class="safety-section" id="contacts-section">
+
+    <h2>📞 My Emergency Contacts</h2>
+
+    <p>Add trusted people you can contact when you need help.</p>
+
+    <div class="score-form">
+
+        <form id="contact-form">
+
+            <label for="contact-name">Contact Name</label>
+
+            <input
+                type="text"
+                id="contact-name"
+                placeholder="Enter contact name"
+                required
+                maxlength="60"
+            >
+
+            <label for="contact-phone">Phone Number</label>
+
+            <input
+                type="tel"
+                id="contact-phone"
+                placeholder="Enter phone number"
+                required
+                maxlength="20"
+            >
+
+            <label for="contact-relation">Relationship</label>
+
+            <select id="contact-relation" required>
+                <option value="">Select Relationship</option>
+                <option value="Family">Family</option>
+                <option value="Friend">Friend</option>
+                <option value="Guardian">Guardian</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit">
+                ➕ Add Emergency Contact
+            </button>
+
+        </form>
+
+        <p id="contact-status" aria-live="polite">
+            Your saved contacts will appear below.
+        </p>
+
+        <div id="contact-list"></div>
+
+    </div>
+
+    <p class="map-note">
+        Contacts are stored only in this browser on this device.
+        This feature does not automatically send emergency alerts.
+    </p>
+
+</section>
+
+
+<!-- INDIA EMERGENCY HELPLINES -->
+<section class="features" id="helpline-section">
+
+    <h2>🇮🇳 India Emergency Helplines</h2>
+
+    <p>Important government support numbers and information pages.</p>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+
+            <h3>🚨 Emergency Response</h3>
+
+            <h2>112</h2>
+
+            <p>
+                Pan-India emergency response number for police, fire and medical emergencies.
+            </p>
+
+            <a
+                href="https://www.mha.gov.in/en/divisionofmha/women-safety-division/emergency-response-support-system-erss"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-btn"
+            >
+                View Official Details
+            </a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>👩 Women Helpline</h3>
+
+            <h2>181</h2>
+
+            <p>
+                Support and information for women seeking assistance.
+            </p>
+
+            <a
+                href="https://www.wcd.gov.in/women/help"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-btn"
+            >
+                View Official Details
+            </a>
+
+        </div>
+
+        <div class="feature-card">
+
+            <h3>🧒 Child Helpline</h3>
+
+            <h2>1098</h2>
+
+            <p>
+                Government support service for children who need care and protection.
+            </p>
+
+            <a
+                href="https://www.wcd.gov.in/public/offerings/child-helpline-1098"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="primary-btn"
+            >
+                View Official Details
+            </a>
+
+        </div>
+
+    </div>
+
+    <p class="map-note">
+        Each button opens its respective Government of India information page.
+        These buttons do not place calls.
+    </p>
+
+</section>
+
+
+<!-- =====================================
+     SOS EMERGENCY MODAL
+===================================== -->
+
+<div
+    id="sos-modal"
+    class="sos-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sos-modal-title"
+    aria-hidden="true"
+    hidden
+>
+
+    <div class="sos-modal-content">
+
+        <button
+            type="button"
+            class="sos-modal-close"
+            onclick="closeSOSModal()"
+            aria-label="Close emergency popup"
+        >
+            &times;
+        </button>
+
+        <div class="sos-modal-icon">
+            🚨
+        </div>
+
+        <p class="sos-modal-label">
+            ABHAYAPATH AI EMERGENCY SUPPORT
+        </p>
+
+        <h2 id="sos-modal-title">
+            Emergency Assistance
+        </h2>
+
+        <p class="sos-modal-description">
+            If you are in immediate danger, contact emergency services directly.
+        </p>
+
+        <div class="sos-emergency-number">
+
+            <span>India Emergency Number</span>
+
+            <strong>112</strong>
+
+            <a href="tel:112" class="sos-call-button">
+                📞 Call 112
+            </a>
+
+        </div>
+
+        <div class="sos-contact-summary">
+
+            <h3>📞 Your Emergency Contacts</h3>
+
+            <p id="sos-contact-count" aria-live="polite">
+                Checking saved contacts...
+            </p>
+
+            <a href="#contacts-section" onclick="closeSOSModal()">
+                View My Saved Contacts →
+            </a>
+
+        </div>
+
+        <div class="sos-guidance">
+
+            <h3>Important Safety Guidance</h3>
+
+            <ul>
+                <li>Contact emergency services if you need immediate help.</li>
+                <li>Move towards a safer staffed or public place if possible.</li>
+                <li>Contact someone you trust when safe to do so.</li>
+                <li>Share your location clearly when requesting assistance.</li>
+            </ul>
+
+        </div>
+
+        <p class="sos-demo-notice">
+            DEMO MODE: This website does not automatically send calls,
+            messages or alerts to emergency services or saved contacts.
+        </p>
+
+        <button
+            type="button"
+            class="sos-modal-done"
+            onclick="closeSOSModal()"
+        >
+            Close
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+<footer class="main-footer">
+
+    <div class="footer-container">
+
+        <div class="footer-about">
+
+            <h2>🛡️ AbhayaPath AI</h2>
+
+            <p class="footer-tagline">
+                Smart Women Safety Companion
+            </p>
+
+            <p>
+                An intelligent safety companion designed to provide
+                access to location-based information, emergency contacts
+                and important support resources.
+            </p>
+
+        </div>
+
+
+        <div class="footer-links">
+
+            <h3>Quick Navigation</h3>
+
+            <a href="#home">Home</a>
+            <a href="#features">Our Features</a>
+            <a href="#safety-tips">Safety Tips</a>
+            <a href="#safety">Safety Score</a>
+            <a href="#map-section">Live Map</a>
+            <a href="#nearby-section">Emergency Services</a>
+            <a href="#contacts-section">My Contacts</a>
+            <a href="#helpline-section">Helplines</a>
+
+        </div>
+
+
+        <div class="footer-emergency">
+
+            <h3>Emergency Helplines</h3>
+
+            <a
+                href="https://www.mha.gov.in/en/divisionofmha/women-safety-division/emergency-response-support-system-erss"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span>Emergency Response</span>
+                <strong>112</strong>
+            </a>
+
+            <a
+                href="https://www.wcd.gov.in/women/help"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span>Women Helpline</span>
+                <strong>181</strong>
+            </a>
+
+            <a
+                href="https://www.wcd.gov.in/public/offerings/child-helpline-1098"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <span>Child Helpline</span>
+                <strong>1098</strong>
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-disclaimer">
+
+        <p>
+            <strong>Disclaimer:</strong>
+            AbhayaPath AI is an academic project.
+            Safety scores and map information are indicative only
+            and do not guarantee personal safety.
+            The SOS feature is a demonstration and does not
+            automatically contact emergency services.
+        </p>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>© 2026 AbhayaPath AI. All Rights Reserved.</p>
+
+        <p>Designed with 🩵 for a safer tomorrow.</p>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT FILES -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
